@@ -1,0 +1,32 @@
+{
+  "name": "com.uartble.bridge",
+  "version": "0.1.0",
+  "displayName": "BLE UART Bridge Client",
+  "description": "Unity client for the uart-ble-websocket bridge. Line-oriented and binary UART over a WebSocket, with device scanning, connection state, and automatic reconnection. No external dependencies.",
+  "unity": "6000.3",
+  "keywords": [
+    "ble",
+    "bluetooth",
+    "uart",
+    "serial",
+    "websocket",
+    "nordic"
+  ],
+  "author": {
+    "name": "uart-ble-websocket"
+  },
+  "license": "MIT",
+  "hideInEditor": false,
+  "samples": [
+    {
+      "displayName": "Line Console",
+      "description": "Connect, scan, and exchange newline-delimited text with a device.",
+      "path": "Samples~/LineConsole"
+    },
+    {
+      "displayName": "Binary Transfer",
+      "description": "Length-prefixed binary packets and chunked payload upload with progress.",
+      "path": "Samples~/BinaryTransfer"
+    }
+  ]
+}

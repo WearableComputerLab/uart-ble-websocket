@@ -321,8 +321,17 @@ class BleUartLink:
         client = BleakClient(
             device,
             disconnected_callback=self._on_disconnected,
-            services=[self._cfg.service_uuid],
+            # No `services=[...]` filter: on Windows it makes bleak use the
+            # targeted GetGattServicesForUuid discovery path, which fails
+            # against some peripherals (CircuitPython ESP32-S3 NUS included)
+            # with WinError -2147024874 ("the device does not recognize the
+            # command") on nearly every attempt, while unfiltered discovery
+            # connects reliably (bench-measured 6/6 vs ~1/15, 2026-08-23).
+            # Full discovery on a single-service peripheral costs little.
             timeout=self._cfg.connect_timeout,
+            # Belt-and-braces against Windows' stale GATT cache; ignored on
+            # non-Windows backends.
+            winrt={"use_cached_services": False},
         )
         # Published before connecting so a shutdown mid-handshake can still tear
         # it down. write() gates on state, not on this, so it stays unreachable.

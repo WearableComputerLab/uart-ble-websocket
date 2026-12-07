@@ -18,7 +18,8 @@ Full wire format: [PROTOCOL.md](PROTOCOL.md).
 
 ## Requirements
 
-- Python 3.12 (this repo pins 3.12.10 via `.python-version` for pyenv-win)
+- Python 3.12 or newer (tested on 3.12 and 3.13; `.python-version` pins
+  3.12.10 for pyenv-win)
 - A Bluetooth LE adapter, powered on
 - Windows 10 1709+, Linux with BlueZ 5.43+, or macOS 11+
 
@@ -33,7 +34,7 @@ python -m venv .venv
 ```
 
 On Windows the venv scripts live in `.venv/Scripts`; on Linux/macOS use
-`.venv/bin`. If `python` does not resolve to 3.12, point pyenv at it first
+`.venv/bin`. If `python` resolves to something older than 3.12, point pyenv at 3.12 first
 (`pyenv local 3.12.10`) or call the interpreter by full path.
 
 ## Find your device

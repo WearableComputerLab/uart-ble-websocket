@@ -46,8 +46,10 @@ class FakeClient:
     max_write: int = 20
     mtu_size = 247
 
-    def __init__(self, device, disconnected_callback=None, services=None, timeout=30):
+    def __init__(self, device, disconnected_callback=None, services=None, timeout=30, winrt=None):
         self.device = device
+        self.services_filter = services
+        self.winrt = winrt
         self.disconnected_callback = disconnected_callback
         self.connected = False
         self.writes: list[bytes] = []
@@ -150,6 +152,21 @@ async def test_auto_connect_reaches_connected():
             LinkState.CONNECTING,
             LinkState.CONNECTED,
         ]
+    finally:
+        await link.stop()
+
+
+async def test_client_skips_service_filter_and_gatt_cache():
+    # Both settings fix Windows connects to CircuitPython ESP32-S3 peripherals
+    # (see the comment in BleUartLink): a services filter and a stale GATT
+    # cache each make discovery fail with WinError -2147024874.
+    link, _rx, _transitions = make_link()
+    await link.start()
+    try:
+        await wait_for_state(link, LinkState.CONNECTED)
+        client = FakeClient.instances[-1]
+        assert client.services_filter is None
+        assert client.winrt == {"use_cached_services": False}
     finally:
         await link.stop()
 
